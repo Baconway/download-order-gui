@@ -1,0 +1,105 @@
+## Visual Studio / IDE user-specific files
+.vs/
+.vscode/
+.idea/
+.localhistory/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.DotSettings.user
+
+## Build & publish outputs
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+[Pp]ublish/
+[Pp]ublish[Oo]utputs/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+out/
+dist/
+artifacts/
+*.binlog
+[Bb]uild[Ll]og.*
+
+## WinUI 3 / MSIX / Windows Application Packaging Project (.wapproj)
+AppPackages/
+BundleArtifacts/
+[Aa]ppx/
+AppxPackages/
+*.appx
+*.appxbundle
+*.appxupload
+*.msix
+*.msixbundle
+*.msixupload
+*.appinstaller
+*.appxsym
+*.pri
+*.assets.cache
+Package.StoreAssociation.xml
+
+## Code-signing certificates & private keys
+*.pfx
+*.p12
+*.cer
+*.crt
+*.pem
+*.key
+*.snk
+
+## Publish profiles (ignore user overrides, keep win-*.pubxml required by .wapproj)
+*.pubxml.user
+!**/Properties/PublishProfiles/win-*.pubxml
+
+## NuGet & .NET restore / test outputs
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+*.nuget.props
+*.nuget.targets
+[Tt]est[Rr]esult*/
+*.VisualState.xml
+TestResult.xml
+coverage*.json
+coverage*.xml
+coverage*.info
+
+## Runtime config, credentials (keychip serial / URLs) & local game/tool binaries
+*.ini
+*.opt
+fsdecrypt.exe
+Tools/
+Sinmai_Data/
+StreamingAssets/
+
+## Crash dumps & temporary files
+*.dmp
+*.mdmp
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+## OS metadata
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+.DS_Store
