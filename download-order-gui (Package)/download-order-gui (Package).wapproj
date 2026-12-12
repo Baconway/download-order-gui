@@ -33,6 +33,7 @@
     <WapProjPath Condition="'$(WapProjPath)'==''">$(MSBuildExtensionsPath)\Microsoft\DesktopBridge\</WapProjPath>
     <PathToXAMLWinRTImplementations>download-order-gui\</PathToXAMLWinRTImplementations>
     <WinUISDKReferences>false</WinUISDKReferences>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
   </PropertyGroup>
   <Import Project="$(WapProjPath)\Microsoft.DesktopBridge.props" />
   <PropertyGroup>
@@ -41,12 +42,15 @@
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <AssetTargetFallback>net8.0-windows$(TargetPlatformVersion);$(AssetTargetFallback)</AssetTargetFallback>
     <DefaultLanguage>en-US</DefaultLanguage>
+    <AppxPackageName>download-order-gui</AppxPackageName>
+    <AppxPackageDir>AppPackages\</AppxPackageDir>
     <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
     <AppxPackageSigningEnabled>true</AppxPackageSigningEnabled>
     <PackageCertificateThumbprint>0F12575D610057FE3705AE2B8192358BF226C215</PackageCertificateThumbprint>
     <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
     <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
-    <GenerateTestArtifacts>True</GenerateTestArtifacts>
+    <AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
+    <UapAppxPackageBuildMode>SideloadOnly</UapAppxPackageBuildMode>
     <AppxBundle>Never</AppxBundle>
     <EntryPointProjectUniqueName>..\download-order-gui\download-order-gui.csproj</EntryPointProjectUniqueName>
   </PropertyGroup>
@@ -63,6 +67,10 @@
     <Content Include="Images\Square44x44Logo.targetsize-24_altform-unplated.png" />
     <Content Include="Images\StoreLogo.png" />
     <Content Include="Images\Wide310x150Logo.scale-200.png" />
+    <Content Include="Defaults\settings.ini.template">
+      <Link>VFS\LocalAppData\download-order-gui\settings.ini</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\download-order-gui\download-order-gui.csproj">
@@ -75,7 +83,11 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
   </ItemGroup>
   <Import Project="$(WapProjPath)\Microsoft.DesktopBridge.targets" />
-  <Target Name="CopyAppDataInstallerScript" AfterTargets="_GenerateAppxPackage" Condition="Exists('..\Install-MSIX.ps1') and '$(AppxPackageTestDir)' != ''">
-    <Copy SourceFiles="..\Install-MSIX.ps1" DestinationFolder="$(AppxPackageTestDir)" SkipUnchangedFiles="true" />
+  <Target Name="EmitStandaloneMsixOnly" AfterTargets="_GenerateAppxPackage" Condition="'$(AppxPackageTestDir)' != '' and Exists('$(AppxPackageTestDir)')">
+    <ItemGroup>
+      <_StandaloneMsixFiles Include="$(AppxPackageTestDir)*.msix;$(AppxPackageTestDir)*.cer" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_StandaloneMsixFiles)" DestinationFolder="$(ProjectDir)$(AppxPackageDir)" SkipUnchangedFiles="false" />
+    <RemoveDir Directories="$(AppxPackageTestDir)" />
   </Target>
 </Project>

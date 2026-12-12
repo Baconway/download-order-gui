@@ -50,10 +50,14 @@ namespace download_order_gui
                 return [];
             }
 
+            string effectiveSerial = !string.IsNullOrWhiteSpace(serial)
+                ? serial.Trim()
+                : App.Settings.GetValue(IniLoader.MenuSection, IniLoader.SerialKey).Trim();
+
             using var request = new HttpRequestMessage(HttpMethod.Get, downloadInstructionTxtLink);
-            if (!string.IsNullOrWhiteSpace(serial))
+            if (!string.IsNullOrWhiteSpace(effectiveSerial))
             {
-                request.Headers.TryAddWithoutValidation("User-Agent", serial);
+                request.Headers.TryAddWithoutValidation("User-Agent", effectiveSerial);
             }
 
             using HttpResponseMessage response = await _DownloadInstructionsClient.SendAsync(

@@ -11,12 +11,12 @@
   <Identity
     Name="d349205b-e7c6-472e-9eab-944064f0627f"
     Publisher="CN=Baconway"
-    Version="1.0.0.0" />
+    Version="1.0.2.0" />
 
   <mp:PhoneIdentity PhoneProductId="d349205b-e7c6-472e-9eab-944064f0627f" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>download-order-gui (Package)</DisplayName>
+    <DisplayName>ALL.NET Download Order</DisplayName>
     <PublisherDisplayName>Baconway</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
   </Properties>
@@ -35,7 +35,7 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="download-order-gui (Package)"
+        DisplayName="ALL.NET Download Order"
         Description="GUI Extraction for ALL.NET Download Orders"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"

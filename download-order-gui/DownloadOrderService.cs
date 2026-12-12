@@ -196,6 +196,10 @@ namespace download_order_gui
                     }
                 );
 
+                string serial = iniLoader
+                    .GetValue(IniLoader.MenuSection, IniLoader.SerialKey)
+                    .Trim();
+
                 using (
                     var headerTimeoutCts = CancellationTokenSource.CreateLinkedTokenSource(
                         cancellationToken
@@ -204,8 +208,17 @@ namespace download_order_gui
                 {
                     headerTimeoutCts.CancelAfter(RequestTimeout);
 
-                    using HttpResponseMessage response = await _fileDownloadClient.GetAsync(
-                        option.OptionDownloadLink,
+                    using var downloadRequest = new HttpRequestMessage(
+                        HttpMethod.Get,
+                        option.OptionDownloadLink
+                    );
+                    if (!string.IsNullOrWhiteSpace(serial))
+                    {
+                        downloadRequest.Headers.TryAddWithoutValidation("User-Agent", serial);
+                    }
+
+                    using HttpResponseMessage response = await _fileDownloadClient.SendAsync(
+                        downloadRequest,
                         HttpCompletionOption.ResponseHeadersRead,
                         headerTimeoutCts.Token
                     );

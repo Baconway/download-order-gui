@@ -1,0 +1,12 @@
+[Settings]
+Decryptor = 
+OutputFolder = 
+
+[DownloadOrderMenu]
+GameId = 
+Version = 
+Serial = 
+DownloadOrderUrl = 
+Encode = 
+DownloadOrderPath = 
+

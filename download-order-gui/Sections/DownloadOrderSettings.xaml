@@ -31,7 +31,7 @@
                         Style="{StaticResource SubtitleTextBlockStyle}"
                         Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
                     <TextBlock
-                        Text="Configure your decryptor executable and StreamingAssets output directory."
+                        Text="Configure your decryptor executable and package output directory."
                         Style="{StaticResource CaptionTextBlockStyle}"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
@@ -74,7 +74,7 @@
                     <Grid Grid.Row="1" ColumnDefinitions="*, Auto" ColumnSpacing="10">
                         <TextBox
                             x:Name="DecryptorTextBox"
-                            PlaceholderText="Tools\fsdecrypt.exe"
+                            PlaceholderText="C:\Path\To\Tools\fsdecrypt.exe"
                             VerticalAlignment="Center" />
                         <Button
                             x:Name="BrowseDecryptorButton"
@@ -118,7 +118,7 @@
                                 Style="{StaticResource BodyStrongTextBlockStyle}"
                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
                             <TextBlock
-                                Text="Destination folder where extracted option directories (e.g. A051) are installed."
+                                Text="Destination folder where extracted option directories are installed."
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
@@ -127,7 +127,7 @@
                     <Grid Grid.Row="1" ColumnDefinitions="*, Auto" ColumnSpacing="10">
                         <TextBox
                             x:Name="OutputFolderTextBox"
-                            PlaceholderText="Sinmai_Data\StreamingAssets"
+                            PlaceholderText="C:\Path\To\Output"
                             VerticalAlignment="Center" />
                         <Button
                             x:Name="BrowseOutputButton"

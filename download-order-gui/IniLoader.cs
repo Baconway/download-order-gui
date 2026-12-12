@@ -77,6 +77,34 @@ namespace download_order_gui
             return GetUnpackagedAppDataFolderPath();
         }
 
+        private static System.Collections.Generic.IEnumerable<string> GetSeedCandidatePaths(
+            string fileName
+        )
+        {
+            yield return Path.Combine(GetUnpackagedAppDataFolderPath(), fileName);
+
+            string? packagedVfsPath = null;
+            try
+            {
+                packagedVfsPath = Path.Combine(
+                    Windows.ApplicationModel.Package.Current.InstalledLocation.Path,
+                    "VFS",
+                    "LocalAppData",
+                    AppDataFolderName,
+                    fileName
+                );
+            }
+            catch
+            {
+                // Not running inside an MSIX package
+            }
+
+            if (!string.IsNullOrWhiteSpace(packagedVfsPath))
+            {
+                yield return packagedVfsPath;
+            }
+        }
+
         public void LoadOrCreate()
         {
             try
@@ -87,23 +115,23 @@ namespace download_order_gui
                     Directory.CreateDirectory(directory);
                 }
 
-                // If running packaged for the first time and an installer pre-seeded %LOCALAPPDATA%\download-order-gui\settings.ini, adopt it.
+                // If running packaged for the first time, seed LocalState\settings.ini from packaged VFS or %LOCALAPPDATA%\download-order-gui\settings.ini
                 if (!File.Exists(_filePath))
                 {
-                    string seededPath = Path.Combine(
-                        GetUnpackagedAppDataFolderPath(),
-                        Path.GetFileName(_filePath)
-                    );
-                    if (
-                        !string.Equals(
-                            seededPath,
-                            _filePath,
-                            StringComparison.OrdinalIgnoreCase
-                        )
-                        && File.Exists(seededPath)
-                    )
+                    foreach (string candidate in GetSeedCandidatePaths(Path.GetFileName(_filePath)))
                     {
-                        File.Copy(seededPath, _filePath, overwrite: false);
+                        if (
+                            !string.Equals(
+                                candidate,
+                                _filePath,
+                                StringComparison.OrdinalIgnoreCase
+                            )
+                            && File.Exists(candidate)
+                        )
+                        {
+                            File.Copy(candidate, _filePath, overwrite: false);
+                            break;
+                        }
                     }
                 }
 

@@ -87,7 +87,7 @@
               <TextBox
                 Grid.Row="0"
                 Grid.Column="1"
-                PlaceholderText="e.g. SDGA" />
+                PlaceholderText="id" />
 
               <TextBlock
                 Text="Version"
@@ -98,7 +98,7 @@
               <TextBox
                 Grid.Row="1"
                 Grid.Column="1"
-                PlaceholderText="e.g. 1.65" />
+                PlaceholderText="version" />
 
               <TextBlock
                 Text="Serial"
@@ -109,7 +109,7 @@
               <TextBox
                 Grid.Row="2"
                 Grid.Column="1"
-                PlaceholderText="Keychip serial..." />
+                PlaceholderText="serial" />
 
               <TextBlock
                 Text="Order Base URL"
@@ -120,7 +120,7 @@
               <TextBox
                 Grid.Row="3"
                 Grid.Column="1"
-                PlaceholderText="http://..." />
+                PlaceholderText="url" />
 
               <TextBlock
                 Text="Encode"
@@ -131,7 +131,7 @@
               <TextBox
                 Grid.Row="4"
                 Grid.Column="1"
-                PlaceholderText="e.g. UTF-8" />
+                PlaceholderText="encode" />
 
               <TextBlock
                 Text="Order Endpoint"
@@ -142,7 +142,7 @@
               <TextBox
                 Grid.Row="5"
                 Grid.Column="1"
-                PlaceholderText="/sys/servlet/DownloadOrder" />
+                PlaceholderText="path" />
             </Grid>
           </ScrollViewer>
 
