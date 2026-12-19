@@ -51,6 +51,7 @@ namespace download_order_gui
             ContentFrame.Navigate(selectedPageName switch
             {
                 "DownloadOrderMenu" => typeof(DownloadOrderMenu),
+                "DownloadOrderContents" => typeof(DownloadOrderContents),
                 "DownloadOrderSettings" => typeof(DownloadOrderSettings),
                 _ => throw new ArgumentException("Unknown page", nameof(selectedPageName))
             });

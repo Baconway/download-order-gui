@@ -13,6 +13,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Sections\DownloadOrderContents.xaml" />
     <None Remove="Sections\DownloadOrderMenu.xaml" />
     <None Remove="Sections\DownloadOrderSettings.xaml" />
   </ItemGroup>
@@ -35,6 +36,9 @@
 
   <ItemGroup>
     <Page Update="Sections\DownloadOrderMenu.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Sections\DownloadOrderContents.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

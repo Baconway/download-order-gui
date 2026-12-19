@@ -26,6 +26,11 @@
                     <FontIcon Glyph="&#xE896;" />
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
+            <NavigationViewItem Content="Option Information" Tag="DownloadOrderContents">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE946;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
             <NavigationViewItem Content="Settings" Tag="DownloadOrderSettings">
                 <NavigationViewItem.Icon>
                     <FontIcon Glyph="&#xE713;" />

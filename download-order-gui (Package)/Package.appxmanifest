@@ -11,7 +11,7 @@
   <Identity
     Name="d349205b-e7c6-472e-9eab-944064f0627f"
     Publisher="CN=Baconway"
-    Version="1.0.2.0" />
+    Version="1.0.3.0" />
 
   <mp:PhoneIdentity PhoneProductId="d349205b-e7c6-472e-9eab-944064f0627f" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
